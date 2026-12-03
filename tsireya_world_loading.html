@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Website edukasi penggemar tentang Tsireya dari Avatar: The Way of Water.">
+  <title>Tsireya World | Avatar: The Way of Water</title>
+  <style>
+    :root {
+      --navy: #031827;
+      --ocean: #07324b;
+      --blue: #0c5574;
+      --cyan: #75e0f5;
+      --pale: #dffaff;
+      --muted: #b5d6e4;
+      --glass: rgba(7, 39, 58, .84);
+      --line: rgba(117, 224, 245, .24);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 85px; }
+    body {
+      color: var(--pale);
+      background-color: var(--navy);
+      background-image:
+        linear-gradient(180deg, rgba(3, 24, 39, .84), rgba(3, 24, 39, .94)),
+        url("https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1800&q=85");
+      background-position: center, center;
+      background-size: cover, cover;
+      background-attachment: fixed, fixed;
+      font-family: "Segoe UI", Arial, sans-serif;
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .container { width: min(1120px, 90%); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(3, 24, 39, .92);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(14px);
+    }
+    nav { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 22px; }
+    .brand { font: bold 1.65rem Georgia, serif; color: var(--cyan); letter-spacing: .5px; white-space: nowrap; }
+    .nav-links { display: flex; align-items: center; gap: 21px; list-style: none; }
+    .nav-links a { color: var(--muted); font-size: .93rem; transition: color .2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--cyan); }
+    .menu-toggle { display: none; background: transparent; color: var(--pale); border: 1px solid var(--line); padding: 7px 11px; border-radius: 9px; cursor: pointer; }
+    .hero {
+      min-height: 590px; display: flex; align-items: center; position: relative; isolation: isolate; overflow: hidden;
+      background:
+        linear-gradient(90deg, rgba(3, 24, 39, .95) 0%, rgba(3, 24, 39, .72) 45%, rgba(3, 24, 39, .18) 100%),
+        url("https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1800&q=85") center/cover;
+    }
+    .hero::after { content: ""; position: absolute; inset: auto 0 0; height: 125px; background: linear-gradient(transparent, var(--navy)); z-index: 1; pointer-events: none; }
+    .hero-character { position: absolute; z-index: 0; right: max(4%, calc((100vw - 1120px) / 2)); bottom: 0; width: min(45%, 510px); height: 94%; display: flex; align-items: flex-end; justify-content: center; pointer-events: none; }
+    .hero-character img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; opacity: .94; mix-blend-mode: screen; mask-image: linear-gradient(to bottom, #000 66%, transparent 100%); }
+    .hero-content { position: relative; z-index: 2; max-width: 650px; padding: 90px 0 110px; }
+    .eyebrow { color: var(--cyan); font-size: .76rem; letter-spacing: 3px; font-weight: 800; text-transform: uppercase; }
+    h1 { font: 700 clamp(3.8rem, 9vw, 7rem)/.98 Georgia, serif; margin: 18px 0; }
+    .hero p { max-width: 540px; font-size: 1.08rem; color: #d5edf5; }
+    .actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 28px; }
+    .btn { display: inline-block; border: 1px solid var(--cyan); border-radius: 28px; padding: 10px 20px; font-weight: 700; transition: .2s; }
+    .btn.primary { background: var(--cyan); color: #032337; }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px #75e0f533; }
+    section { padding: 78px 0; }
+    .section-heading { margin-bottom: 30px; }
+    .section-heading h2 { font: bold clamp(2rem, 4vw, 3rem) Georgia, serif; margin: 6px 0 8px; }
+    .section-heading p { max-width: 720px; color: var(--muted); }
+    .profile-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 32px; align-items: center; }
+    .profile-image { min-height: 430px; border: 1px solid var(--line); border-radius: 22px; overflow: hidden; background: var(--ocean); }
+    .profile-image img { width: 100%; height: 430px; object-fit: cover; }
+    .profile-copy p { color: var(--muted); margin-bottom: 14px; }
+    .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 22px; }
+    .fact { background: var(--glass); border: 1px solid var(--line); padding: 14px; border-radius: 13px; }
+    .fact strong { display: block; color: var(--cyan); font-size: .88rem; }
+    .fact span { font-size: .95rem; }
+    .soft-section { background: linear-gradient(180deg, transparent, rgba(8, 55, 78, .5), transparent); }
+    .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 17px; }
+    .card { background: linear-gradient(145deg, rgba(12, 70, 96, .82), rgba(5, 32, 49, .94)); border: 1px solid var(--line); border-radius: 17px; padding: 23px; overflow: hidden; }
+    .card .icon { font-size: 2rem; margin-bottom: 10px; }
+    .card h3 { color: var(--cyan); margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: .96rem; }
+    .family-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .family-card { padding: 14px; }
+    .family-card img { display: block; width: 100%; height: 225px; object-fit: cover; object-position: center top; border-radius: 12px; margin-bottom: 14px; border: 1px solid var(--line); background: #dffaff; }
+    .family-card .role { display: inline-block; margin-bottom: 7px; color: var(--cyan); font-size: .76rem; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 800; }
+    .family-note { padding: 22px; border-left: 3px solid var(--cyan); background: rgba(8, 55, 78, .45); border-radius: 0 14px 14px 0; color: var(--muted); margin-top: 22px; }
+    .metkayina-banner {
+      min-height: 300px; border: 1px solid var(--line); border-radius: 22px; padding: 32px;
+      display: flex; align-items: center; background:
+        linear-gradient(90deg, rgba(3, 24, 39, .93), rgba(3, 24, 39, .28)),
+        url("https://i.pinimg.com/736x/a7/56/40/a7564090c6440cf45d9301dba6698bac.jpg") center 25%/cover;
+    }
+    .metkayina-banner div { max-width: 570px; }
+    .metkayina-banner p { color: #d3edf5; margin: 12px 0 20px; }
+    .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .gallery-item { height: 205px; border: 1px solid var(--line); border-radius: 15px; overflow: hidden; background: var(--ocean); box-shadow: 0 8px 26px rgba(0, 10, 23, .22); }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s; }
+    .gallery-item:hover img { transform: scale(1.06); }
+    .small-note { color: var(--muted); font-size: .86rem; margin-top: 14px; }
+    .contact-panel { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 30px; border: 1px solid var(--line); border-radius: 20px; background: linear-gradient(110deg, #0b4563, #06243a); }
+    .contact-panel p { color: var(--muted); }
+    footer { padding: 24px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
+    .footer-row { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+
+    /* Loading pembuka */
+    .loading-screen { position:fixed; inset:0; z-index:200; display:grid; place-items:center; padding:24px; background:linear-gradient(180deg,rgba(2,19,33,.62),rgba(2,19,33,.97)),url("https://i.pinimg.com/736x/a7/56/40/a7564090c6440cf45d9301dba6698bac.jpg") center 25%/cover; transition:opacity .65s ease,visibility .65s ease; }
+    .loading-screen.hidden { opacity:0; visibility:hidden; pointer-events:none; }
+    .loading-panel { width:min(520px,100%); text-align:center; padding:clamp(25px,5vw,45px); border:1px solid var(--line); border-radius:24px; background:rgba(3,24,39,.82); backdrop-filter:blur(12px); box-shadow:0 20px 70px #0008; }
+    .loading-panel h2 { font:bold clamp(2.2rem,7vw,4rem)/1.05 Georgia,serif; color:var(--cyan); margin:12px 0; }
+    .loading-panel p { color:var(--muted); margin:12px auto 22px; }
+    .loading-spinner { width:48px; height:48px; margin:20px auto; border:4px solid rgba(117,224,245,.22); border-top-color:var(--cyan); border-radius:50%; animation:spin .8s linear infinite; }
+    .loading-track { height:7px; border-radius:20px; background:rgba(117,224,245,.18); overflow:hidden; }
+    .loading-progress { width:0; height:100%; border-radius:20px; background:var(--cyan); animation:loadProgress 2.4s ease forwards; }
+    @keyframes spin { to { transform:rotate(360deg); } }
+    @keyframes loadProgress { to { width:100%; } }
+    .loading-caption { display:block; margin-top:12px; color:var(--cyan); font-size:.82rem; letter-spacing:2px; text-transform:uppercase; }
+    .history-timeline { display:grid; gap:16px; }
+    .history-step { display:grid; grid-template-columns:64px 1fr; gap:18px; align-items:start;
+      padding:22px; border:1px solid var(--line); border-radius:17px;
+      background:linear-gradient(145deg, rgba(12,70,96,.78), rgba(5,32,49,.94)); }
+    .history-number { display:grid; place-items:center; width:54px; height:54px; border-radius:50%;
+      background:var(--cyan); color:#032337; font-weight:900; font-size:1.15rem; }
+    .history-step h3 { color:var(--cyan); margin-bottom:6px; }
+    .history-step p { color:var(--muted); }
+    .spoiler-label { display:inline-block; color:var(--cyan); border:1px solid var(--line); padding:4px 10px;
+      border-radius:20px; font-size:.78rem; margin-bottom:10px; }
+    @media (max-width:520px) { .history-step { grid-template-columns:1fr; gap:10px; } }
+
+
+
+    @media (max-width: 1000px) {
+      .family-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .family-card img { height: 245px; }
+    }
+    @media (max-width: 850px) {
+      .menu-toggle { display: block; }
+      .nav-links { display: none; position: absolute; top: 74px; left: 0; right: 0; padding: 18px 5%; background: #031827; border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; }
+      .nav-links.open { display: flex; }
+      .profile-grid { grid-template-columns: 1fr; }
+      .profile-image, .profile-image img { height: 340px; min-height: 340px; }
+      .cards { grid-template-columns: 1fr; }
+      .gallery { grid-template-columns: repeat(2, 1fr); }
+      .gallery-item { height: 175px; }
+      .family-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero-character { width: 73%; right: -18%; height: 78%; opacity: .35; }
+      .hero-content { max-width: 100%; }
+      .contact-panel { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 430px) {
+      .brand { font-size: 1.35rem; }
+      .hero { min-height: 520px; }
+      .facts { grid-template-columns: 1fr; }
+      section { padding: 58px 0; }
+      .gallery-item { height: 145px; }
+      .metkayina-banner { padding: 22px; }
+      .family-cards { grid-template-columns: 1fr; }
+      .family-card img { height: 260px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="loading-screen" id="loadingScreen" role="status" aria-live="polite">
+    <div class="loading-panel">
+      <div class="eyebrow">Menjelajahi Pandora</div>
+      <h2>Tsireya World</h2>
+      <p>Memuat keindahan dunia laut Metkayina...</p>
+      <div class="loading-spinner" aria-hidden="true"></div>
+      <div class="loading-track"><div class="loading-progress"></div></div>
+      <span class="loading-caption">Loading...</span>
+    </div>
+  </div>
+
+  <header>
+    <nav class="container">
+      <a href="#beranda" class="brand">✧ Tsireya World</a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks">☰ Menu</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#beranda" class="active">Beranda</a></li>
+        <li><a href="#profil">Profil Tsireya</a></li>
+        <li><a href="#kepribadian">Kepribadian</a></li>
+        <li><a href="#sejarah">Sejarah</a></li>
+        <li><a href="#keluarga">Keluarga</a></li>
+        <li><a href="#metkayina">Metkayina</a></li>
+        <li><a href="#galeri">Galeri</a></li>
+        <li><a href="#tentang-website">Tentang Website</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="beranda">
+      <div class="hero-character" aria-hidden="true">
+        <img src="https://m.media-amazon.com/images/M/MV5BY2U5OTYwZTctZWIzMS00NDNhLTliZmUtY2M4OTMzNjgyOTVkXkEyXkFqcGc%40._V1_.jpg" alt="">
+      </div>
+      <div class="container">
+        <div class="hero-content">
+          <div class="eyebrow">Karakter Avatar • The Way of Water</div>
+          <h1>TSIREYA</h1>
+          <p>Mengenal Tsireya, gadis Na’vi dari klan Metkayina yang tumbuh bersama lautan Pandora dan dikenal karena kebaikan serta keberaniannya.</p>
+          <div class="actions">
+            <a class="btn primary" href="#profil">Jelajahi Cerita ↓</a>
+            <a class="btn" href="#galeri">Lihat Galeri</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="profil">
+      <div class="container profile-grid">
+        <div class="profile-image">
+          <!-- Gambar karakter Tsireya dari Avatar: The Way of Water -->
+          <img src="https://i.pinimg.com/736x/a7/56/40/a7564090c6440cf45d9301dba6698bac.jpg" alt="Tsireya, karakter Na’vi dari Avatar: The Way of Water">
+        </div>
+        <div class="profile-copy">
+          <div class="section-heading">
+            <div class="eyebrow">Kenali tokohnya</div>
+            <h2>Profil Tsireya</h2>
+          </div>
+          <p>Tsireya adalah karakter Na’vi dalam film <em>Avatar: The Way of Water</em>. Ia berasal dari klan Metkayina, masyarakat pesisir Pandora yang memiliki hubungan erat dengan laut.</p>
+          <p>Dalam cerita, Tsireya membantu keluarga Sully beradaptasi dengan kehidupan Metkayina dan memperkenalkan keterampilan yang dibutuhkan untuk hidup di air.</p>
+          <div class="facts">
+            <div class="fact"><strong>Nama</strong><span>Tsireya</span></div>
+            <div class="fact"><strong>Spesies</strong><span>Na’vi</span></div>
+            <div class="fact"><strong>Klan</strong><span>Metkayina</span></div>
+            <div class="fact"><strong>Film</strong><span>Avatar: The Way of Water</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="soft-section" id="kepribadian">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Sifat yang menonjol</div>
+          <h2>Kepribadian Tsireya</h2>
+          <p>Beberapa sifat yang membuat Tsireya menjadi karakter penting dalam kisah Avatar.</p>
+        </div>
+        <div class="cards">
+          <article class="card"><div class="icon">💙</div><h3>Ramah dan peduli</h3><p>Ia menyambut orang lain dengan baik dan membantu mereka mempelajari kebiasaan baru.</p></article>
+          <article class="card"><div class="icon">🌊</div><h3>Mencintai laut</h3><p>Tsireya terbiasa hidup di air dan memahami pentingnya menjaga hubungan dengan alam laut.</p></article>
+          <article class="card"><div class="icon">🫧</div><h3>Sabar dan berani</h3><p>Ia bersedia mengajarkan keterampilan kepada orang lain dan menghadapi tantangan bersama mereka.</p></article>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="soft-section" id="sejarah">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Perjalanan karakter</div>
+          <h2>Sejarah Tsireya</h2>
+          <p>Perjalanan Tsireya dalam <em>Avatar: The Way of Water</em>, dari kehidupannya di Metkayina hingga pertempuran terakhir. Bagian ini mengandung spoiler film.</p>
+        </div>
+        <div class="history-timeline">
+          <article class="history-step"><div class="history-number">01</div><div><h3>Putri dari klan Metkayina</h3><p>Tsireya tumbuh di wilayah pesisir Pandora sebagai putri Tonowari, pemimpin klan, dan Ronal, pemimpin spiritual. Sejak awal, laut menjadi bagian utama dari kehidupan, budaya, dan keterampilannya.</p></div></article>
+          <article class="history-step"><div class="history-number">02</div><div><h3>Keluarga Sully datang mencari perlindungan</h3><p>Ketika Jake Sully membawa keluarganya meninggalkan hutan demi melindungi mereka, keluarga itu meminta perlindungan kepada Metkayina. Tsireya menyambut mereka dengan lebih terbuka daripada beberapa anggota klan lainnya.</p></div></article>
+          <article class="history-step"><div class="history-number">03</div><div><h3>Mengajari cara hidup di laut</h3><p>Tsireya membantu anak-anak Sully beradaptasi dengan air, mengajarkan cara mengatur napas, berenang, dan memahami kehidupan laut. Ia menunjukkan kesabaran serta rasa hormat kepada pendatang yang masih belajar.</p></div></article>
+          <article class="history-step"><div class="history-number">04</div><div><h3>Kedekatan dengan Lo’ak</h3><p>Tsireya semakin dekat dengan Lo’ak. Hubungan mereka tumbuh melalui waktu yang dihabiskan bersama dan pengalaman di sekitar laut. Ia juga berusaha memahami Lo’ak ketika anak itu merasa berbeda dari orang lain.</p></div></article>
+          <article class="history-step"><div class="history-number">05</div><div><h3>Persahabatan dengan Payakan</h3><p>Melalui Lo’ak, Tsireya mengetahui ikatan antara Lo’ak dan tulkun bernama Payakan. Peristiwa-peristiwa ini memperlihatkan betapa pentingnya hubungan antara masyarakat Metkayina dan makhluk laut bagi Tsireya.</p></div></article>
+          <article class="history-step"><div class="history-number">06</div><div><h3>Ancaman manusia kembali</h3><p>Ancaman dari kelompok pemburu tulkun dan pasukan yang dipimpin Quaritch membawa bahaya ke wilayah laut. Konflik itu tidak lagi hanya mengancam keluarga Sully, tetapi juga kehidupan dan keselamatan Metkayina.</p></div></article>
+          <article class="history-step"><div class="history-number">07</div><div><h3>Pertempuran di laut</h3><p>Ketika konflik memuncak, Tsireya ikut berada di tengah krisis yang melibatkan keluarga Sully, Metkayina, dan para tulkun. Pertempuran membuat semua pihak harus berjuang untuk menyelamatkan orang-orang yang mereka sayangi.</p></div></article>
+          <article class="history-step"><div class="history-number">08</div><div><h3>Setelah pertempuran</h3><p>Di bagian akhir film, keluarga Sully menghadapi kehilangan besar setelah Neteyam meninggal. Tsireya tetap menjadi bagian dari komunitas yang mendukung mereka, sementara kedekatannya dengan Lo’ak menjadi salah satu hubungan penting yang berlanjut setelah konflik.</p></div></article>
+        </div>
+        <div class="family-note"><strong>Catatan akhir:</strong> Alur di atas merangkum peran Tsireya dalam <em>Avatar: The Way of Water</em> (2022), bukan seluruh kisah film Avatar berikutnya. Ini adalah situs penggemar, bukan situs resmi.</div>
+      </div>
+    </section>
+
+    <section id="keluarga">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Orang-orang terdekat</div>
+          <h2>Keluarga Tsireya</h2>
+          <p>Keluarga Tsireya memiliki peran penting dalam kehidupan klan Metkayina.</p>
+        </div>
+        <div class="cards family-cards">
+          <article class="card family-card">
+            <img loading="lazy" src="https://i.pinimg.com/736x/c5/f5/df/c5f5dfa9c7954bc423fbb22fd7644dc6.jpg" alt="Tonowari, ayah Tsireya dan pemimpin Metkayina">
+            <span class="role">Ayah</span><h3>Tonowari</h3>
+            <p>Ayah Tsireya dan pemimpin klan Metkayina yang menjaga kehidupan masyarakat pesisir Pandora.</p>
+          </article>
+          <article class="card family-card">
+            <img loading="lazy" src="https://i.pinimg.com/1200x/de/be/51/debe5126e67cfac12598a7c6c26a8929.jpg" alt="Ronal, ibu Tsireya dan pemimpin spiritual Metkayina">
+            <span class="role">Ibu</span><h3>Ronal</h3>
+            <p>Ibu Tsireya dan tsahìk, yaitu pemimpin spiritual klan Metkayina.</p>
+          </article>
+          <article class="card family-card">
+            <img loading="lazy" src="https://i.pinimg.com/736x/5d/f7/3f/5df73f10de8a9ba289c1d937c43856e9.jpg" alt="Aonung, kakak laki-laki Tsireya">
+            <span class="role">Kakak</span><h3>Aonung</h3>
+            <p>Kakak laki-laki Tsireya yang terampil menyelam dan berburu di wilayah laut Metkayina.</p>
+          </article>
+          <article class="card family-card">
+            <img loading="lazy" src="https://lumiere-a.akamaihd.net/v1/images/a_avatarpandorapedia_pril_16x9_f6a6f52b.jpeg?region=0%2C0%2C1920%2C1080" alt="Pril, adik perempuan Tsireya">
+            <span class="role">Adik bungsu</span><h3>Pril</h3>
+            <p>Adik perempuan Tsireya yang masih bayi, diperkenalkan dalam film <em>Avatar: Fire and Ash</em>.</p>
+          </article>
+        </div>
+        <div class="family-note">Catatan: Aonung adalah kakak Tsireya, sedangkan Pril adalah adik perempuannya. Informasi keluarga diperbarui dengan karakter dari <em>Avatar: Fire and Ash</em>. Website ini merupakan proyek edukasi penggemar, bukan situs resmi film.</div>
+      </div>
+    </section>
+
+    <section class="soft-section" id="metkayina">
+      <div class="container">
+        <div class="metkayina-banner">
+          <div>
+            <div class="eyebrow">Rumah di tepi samudra</div>
+            <h2 style="font: bold clamp(2rem, 4vw, 3rem) Georgia,serif; margin-top: 7px;">Dunia Metkayina</h2>
+            <p>Klan Metkayina hidup di kawasan pesisir Pandora. Mereka memiliki keterampilan berenang dan menyelam, serta menjalin hubungan erat dengan makhluk laut seperti tulkun.</p>
+            <a class="btn primary" href="#galeri">Jelajahi Galeri →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="galeri">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Laut biru Pandora</div>
+          <h2>Galeri</h2>
+          <p>Kumpulan gambar karakter Tsireya dari Avatar: The Way of Water.</p>
+        </div>
+        <div class="gallery">
+          <div class="gallery-item"><img loading="lazy" src="https://m.media-amazon.com/images/M/MV5BY2U5OTYwZTctZWIzMS00NDNhLTliZmUtY2M4OTMzNjgyOTVkXkEyXkFqcGc%40._V1_.jpg" alt="Tsireya di perairan Pandora"></div>
+          <div class="gallery-item"><img loading="lazy" src="https://i.pinimg.com/736x/d5/a7/f7/d5a7f7d49eec21e587b9d8709d6cb3f8.jpg" alt="Tsireya di dekat pantai Metkayina"></div>
+          <div class="gallery-item"><img loading="lazy" src="https://i.pinimg.com/736x/c5/04/2c/c5042cf3beccff1677dda6ff6c582781.jpg" alt="Tsireya berenang di bawah air"></div>
+          <div class="gallery-item"><img loading="lazy" src="https://i.pinimg.com/originals/80/7e/c5/807ec522515ad705dfe05de9b471de81.jpg" alt="Close-up Tsireya di bawah air"></div>
+        </div>
+        <p class="small-note">Catatan: Gambar dimuat dari sumber online sehingga memerlukan koneksi internet. Hak cipta gambar karakter tetap milik pemilik masing-masing; gunakan untuk tugas belajar dan ikuti ketentuan sumber gambar.</p>
+      </div>
+    </section>
+
+    <section class="soft-section" id="tentang-website">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Perencanaan proyek</div>
+          <h2>Tentang Website</h2>
+          <p>Bagian ini menjelaskan tujuan, manfaat, dan target pengguna Tsireya World sebagai website informasi dan edukasi.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="icon">🎯</div>
+            <h3>Tujuan Website</h3>
+            <p>Memberikan informasi yang mudah dipahami tentang Tsireya dari film <em>Avatar: The Way of Water</em>, termasuk profil, kepribadian, keluarga, dan klan Metkayina. Website ini juga dibuat sebagai media belajar dasar pembuatan website menggunakan HTML, CSS, dan JavaScript.</p>
+          </article>
+          <article class="card">
+            <div class="icon">📘</div>
+            <h3>Manfaat Website</h3>
+            <p>Menambah pengetahuan pengunjung tentang karakter Tsireya dan dunia Pandora, menyediakan informasi dalam susunan yang mudah dijelajahi, menjadi media hiburan-edukasi bagi penggemar Avatar, serta membantu pembuatnya berlatih membuat halaman web yang terstruktur dan responsif.</p>
+          </article>
+          <article class="card">
+            <div class="icon">👥</div>
+            <h3>Target Pengguna</h3>
+            <p>Website ini ditujukan untuk siswa dan pelajar yang mengerjakan proyek sekolah, penggemar film Avatar, serta masyarakat umum yang ingin mengenal Tsireya dan klan Metkayina. Kontennya dibuat dengan bahasa sederhana agar mudah dipahami.</p>
+          </article>
+        </div>
+        <div class="family-note"><strong>Teknologi yang digunakan:</strong> HTML untuk struktur konten, CSS untuk desain dan tata letak, serta JavaScript untuk interaksi menu. Website ini merupakan proyek edukasi penggemar dan bukan situs resmi Avatar.</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container contact-panel">
+        <div>
+          <div class="eyebrow">Terima kasih telah berkunjung</div>
+          <h2 style="font: bold clamp(1.7rem, 4vw, 2.5rem) Georgia,serif; margin: 5px 0;">Sampai jumpa di Pandora!</h2>
+          <p>Terus jelajahi cerita, karakter, dan keindahan dunia Avatar.</p>
+        </div>
+        <a class="btn primary" href="#beranda">Kembali ke atas ↑</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <span>© 2026 Tsireya World • Proyek pembelajaran</span>
+      <span>Fan website, tidak berafiliasi dengan pemilik Avatar.</span>
+    </div>
+  </footer>
+
+  <script>
+
+    const loadingScreen = document.getElementById("loadingScreen");
+    window.addEventListener("load", () => {
+      setTimeout(() => loadingScreen.classList.add("hidden"), 2500);
+    });
+
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      const opened = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(opened));
+    });
+
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        navLinks.querySelectorAll("a").forEach(item => item.classList.remove("active"));
+        link.classList.add("active");
+      });
+    });
+  </script>
+</body>
+</html>
